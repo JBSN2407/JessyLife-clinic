@@ -1,4 +1,4 @@
-@font-face{font-family:'Luxia';src:url('../../fonts/Luxia.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Luxia';src:url('../../fonts/Luxia.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 /* JessyLife Clinic + Health Education pages. Matches the patient-stories page styling. */
 :root{--bg:#FBFAF7;--bg2:#F2EFE8;--card:#fff;--ink:#23262B;--muted:#5E6369;--line:rgba(35,38,43,.14);--teal:#0CA7A9;--tealD:#087F81;--orange:#D36601;--orangeL:#F28C28;--link:#087F81;--warn:#B4232A;--warnBg:#FDF1F0;
  --title:'Avant Garde','ITC Avant Garde Gothic','Century Gothic','Jost',sans-serif;--display:'Luxia','Avant Garde','ITC Avant Garde Gothic','Century Gothic','Jost',sans-serif;--sub:'Cormorant Garamond',Georgia,serif;--body:'Inter',system-ui,-apple-system,sans-serif;--shadow:0 10px 30px rgba(20,40,40,.08)}
