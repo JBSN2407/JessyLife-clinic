@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#0CA7A9">
 <script>(function(){var d=document.documentElement,m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),o=null;try{o=sessionStorage.getItem('jl-theme');localStorage.removeItem('jl-theme')}catch(e){}d.dataset.theme=o||(m&&m.matches?'dark':'light');window.jlTheme={set:function(t){d.dataset.theme=t;try{sessionStorage.setItem('jl-theme',t)}catch(e){}document.dispatchEvent(new Event('jl-theme'))},toggle:function(){this.set(d.dataset.theme==='dark'?'light':'dark')}};if(m){var f=function(e){var s=null;try{s=sessionStorage.getItem('jl-theme')}catch(_){}if(!s){d.dataset.theme=e.matches?'dark':'light';document.dispatchEvent(new Event('jl-theme'))}};m.addEventListener?m.addEventListener('change',f):m.addListener(f)}})()</script>
 
@@ -142,7 +142,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cyan)}
 
 /* JESSYLIFE BRAND + NEW SECTIONS */
 @font-face{font-family:'Avant Garde';src:url('fonts/AvantGarde.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'Luxia';src:url('fonts/Luxia.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Luxia';src:url('fonts/Luxia.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{--orange:#F28C28;--teal:#087F78}
 body{font-family:'Avenir Next',Arial,sans-serif}
 h1,h2,h3,.heading-font,.logo b{font-family:'Luxia','Avant Garde','Century Gothic',sans-serif}
@@ -241,6 +241,21 @@ a.card{display:block;text-decoration:none;color:inherit}
 [data-theme=dark] .story-who{color:#2CC9CB}
 [data-theme=dark] .contact{background:#0a2322}
 [data-theme=dark] .contact-in{background:#062b2a}
+
+.he-home{background:#fff}
+.he-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.he-card{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#f7fbfa;border:1px solid #dce9e5;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s}
+.he-card:hover{transform:translateY(-4px);border-color:rgba(242,140,40,.65)}
+.he-card img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.he-cat{margin:16px 20px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.he-t{margin:8px 20px 0;font-size:17px;line-height:1.35;color:#153c38;font-weight:600}
+.he-go{margin:12px 20px 20px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#F28C28}
+.he-alt{background:transparent!important;color:var(--teal)!important;border:1.5px solid var(--teal)!important;margin-left:8px}
+@media(max-width:900px){.he-grid{grid-template-columns:1fr 1fr}.he-grid .he-card:last-child{grid-column:1/-1}}
+@media(max-width:620px){.he-grid{grid-template-columns:1fr}.he-grid .he-card:last-child{grid-column:auto}.he-alt{margin:10px 0 0}}
+[data-theme=dark] .he-home{background:#0a2322}
+[data-theme=dark] .he-card{background:#11302e;border-color:#1f4643}
+[data-theme=dark] .he-t{color:#eef6f3}
 
 /* ===== JESSYLIFE SHARED FOOTER + CHAT (jl-) ===== */
 .jl-footer{display:block;position:relative;z-index:1;justify-content:initial;gap:0;background:#062b2a;color:#e9f3ef;padding:56px 28px 90px;border-top:4px solid #F28C28;font-family:'Avenir Next','Inter',Arial,sans-serif;text-align:left}
@@ -381,6 +396,20 @@ a.card{display:block;text-decoration:none;color:inherit}
   </div>
 </section>
 
+<section class="info-section he-home" id="health-education">
+  <div class="info-inner">
+    <div class="section-kicker">Learn. Move. Recover.</div>
+    <h2>Health Education</h2>
+    <p class="section-intro">Clinically reviewed guides from our team on pain, stroke recovery, children's development, safe movement and more, written for families in Accra and across Ghana.</p>
+    <div class="he-grid">
+      <a class="he-card" href="blog/stroke-recovery-and-rehabilitation-what-families-in-ghana-should-know/"><img src="images/covers/stroke-recovery-and-rehabilitation-what-families-in-ghana-should-know.svg" alt="" loading="lazy" width="1200" height="630"><span class="he-cat">Stroke & Neuro</span><span class="he-t">Stroke Recovery and Rehabilitation: What Families in Ghana Should Know</span><span class="he-go">Read article &rarr;</span></a>
+      <a class="he-card" href="blog/back-and-neck-discomfort-at-work-practical-prevention-strategies/"><img src="images/covers/back-and-neck-discomfort-at-work-practical-prevention-strategies.svg" alt="" loading="lazy" width="1200" height="630"><span class="he-cat">Work & Driving</span><span class="he-t">Back and Neck Discomfort at Work: Practical Prevention Strategies</span><span class="he-go">Read article &rarr;</span></a>
+      <a class="he-card" href="blog/fine-motor-skills-in-children-when-occupational-therapy-may-help/"><img src="images/covers/fine-motor-skills-in-children-when-occupational-therapy-may-help.svg" alt="" loading="lazy" width="1200" height="630"><span class="he-cat">Children</span><span class="he-t">Fine-Motor Skills in Children: When Occupational Therapy May Help</span><span class="he-go">Read article &rarr;</span></a>
+    </div>
+    <a class="cart-btn stories-cta" href="blog/">Browse all 31 health articles &rarr;</a> <a class="cart-btn stories-cta he-alt" href="clinic/">Explore our Clinic services &rarr;</a>
+  </div>
+</section>
+
 <section class="info-section hours-branch" id="visit-us">
   <div class="info-inner">
     <div class="section-kicker">Plan your visit</div>
@@ -435,7 +464,7 @@ a.card{display:block;text-decoration:none;color:inherit}
     </div>
     <div class="jl-fcol">
       <h3>Useful Links</h3>
-      <ul><li><a href="index.html#home">Home</a></li><li><a href="S.html">Our Services</a></li><li><a href="jessylife-patient-stories.html">Patient Stories</a></li><li><a href="#facilities">Our Facilities</a></li><li><a href="#branches">Our Branches</a></li><li><a href="#contact">Contact Us</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdRnCmRJ_JcGDqiNYpc3UVLM0PdYHo48b-zDK2YdBogLr6G9Q/viewform" target="_blank" rel="noopener">Book an Appointment</a></li></ul>
+      <ul><li><a href="index.html#home">Home</a></li><li><a href="S.html">Our Services</a></li><li><a href="clinic/">Our Clinic</a></li><li><a href="blog/">Health Education</a></li><li><a href="jessylife-patient-stories.html">Patient Stories</a></li><li><a href="#facilities">Our Facilities</a></li><li><a href="#branches">Our Branches</a></li><li><a href="#contact">Contact Us</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdRnCmRJ_JcGDqiNYpc3UVLM0PdYHo48b-zDK2YdBogLr6G9Q/viewform" target="_blank" rel="noopener">Book an Appointment</a></li></ul>
     </div>
     <div class="jl-fcol">
       <h3>Specialised Services</h3>
