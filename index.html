@@ -163,6 +163,7 @@ h1,h2,h3,.heading-font,.logo b{font-family:'Luxia','Avant Garde','Century Gothic
 .facility-grid,.special-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .facility-item,.special-item{background:#fff;border:1px solid #dce9e5;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(8,65,58,.05);font-size:14px;line-height:1.5}
 .facility-item:before{content:'✓';display:block;color:var(--orange);font-weight:800;font-size:19px;margin-bottom:8px}
+.facility-item.has-photo{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}.facility-item.has-photo:before{display:none}.facility-item.has-photo img{display:block;width:100%;height:auto;aspect-ratio:800/481;object-fit:cover;background:#fff}.facility-item.has-photo figcaption{padding:14px 18px 18px}.facility-item.has-photo figcaption:before{content:'✓';color:var(--orange);font-weight:800;margin-right:8px}
 .hours-branch{background:#fff}
 .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .info-panel{padding:26px;border-radius:16px;background:#f4f8f6;border:1px solid #dce9e5}
@@ -360,14 +361,14 @@ a.card{display:block;text-decoration:none;color:inherit}
     <h2>Our State-of-the-Art Facilities</h2>
     <p class="section-intro">UK/USA-standard equipment in a calm, premium environment designed for your comfort and recovery.</p>
     <div class="facility-grid">
-      <div class="facility-item">Disability-friendly washrooms</div>
-      <div class="facility-item">Fully equipped rehabilitation gym with treadmill, bikes and weights</div>
-      <div class="facility-item">Parallel bars and physiotherapy ladders</div>
-      <div class="facility-item">Private consulting and therapy rooms</div>
-      <div class="facility-item">Dedicated speech therapy room</div>
-      <div class="facility-item">Massage therapy room</div>
-      <div class="facility-item">Hand therapy desk</div>
-      <div class="facility-item">Occupational therapy treatment room</div>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/washrooms.webp" type="image/webp"><img src="images/facilities/washrooms.jpg" alt="Disability-friendly washrooms at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Disability-friendly washrooms</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/rehab-gym.webp" type="image/webp"><img src="images/facilities/rehab-gym.jpg" alt="Fully equipped rehabilitation gym with treadmill, bikes and weights at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Fully equipped rehabilitation gym with treadmill, bikes and weights</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/parallel-bars.webp" type="image/webp"><img src="images/facilities/parallel-bars.jpg" alt="Parallel bars and physiotherapy ladders at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Parallel bars and physiotherapy ladders</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/consulting-rooms.webp" type="image/webp"><img src="images/facilities/consulting-rooms.jpg" alt="Private consulting and therapy rooms at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Private consulting and therapy rooms</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/speech-therapy-room.webp" type="image/webp"><img src="images/facilities/speech-therapy-room.jpg" alt="Dedicated speech therapy room at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Dedicated speech therapy room</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/massage-room.webp" type="image/webp"><img src="images/facilities/massage-room.jpg" alt="Massage therapy room at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Massage therapy room</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/hand-therapy-desk.webp" type="image/webp"><img src="images/facilities/hand-therapy-desk.jpg" alt="Hand therapy desk at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Hand therapy desk</figcaption></figure>
+      <figure class="facility-item has-photo"><picture><source srcset="images/facilities/occupational-therapy-room.webp" type="image/webp"><img src="images/facilities/occupational-therapy-room.jpg" alt="Occupational therapy treatment room at JessyLife Clinic" width="800" height="481" loading="lazy" decoding="async"></picture><figcaption>Occupational therapy treatment room</figcaption></figure>
     </div>
   </div>
 </section>
