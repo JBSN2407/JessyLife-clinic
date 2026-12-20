@@ -140,6 +140,27 @@ def ensure_cover(item):
         item['cover_jpg'] = f'images/covers/{item["slug"]}.jpg'
 
 
+# Meta Pixel (Facebook ads tracking), pixel ID supplied by the clinic on 2026-12-20.
+META_PIXEL_ID = '1555613433380986'
+META_PIXEL_HEAD = f"""<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{META_PIXEL_ID}');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+"""
+META_PIXEL_NOSCRIPT = f"""<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id={META_PIXEL_ID}&amp;ev=PageView&amp;noscript=1"></noscript>
+"""
+
 # ---------------------------------------------------------------- page shell
 NAV = [('Home', 'index.html'), ('Our Services', 'S.html'), ('Clinic', 'clinic/'), ('Health Education', 'blog/'),
        ('Patient Stories', 'jessylife-patient-stories.html'), ('Contact', '#site-footer')]
@@ -166,9 +187,9 @@ def shell(*, p, title, desc, canonical, body, active='', og_img=None, og_type='w
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/css/jl-pages.css">
 <style>{FOOTER_CSS}</style>
-{extra_head}{ld}</head>
+{extra_head}{ld}{META_PIXEL_HEAD}</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+{META_PIXEL_NOSCRIPT}<a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="jl-nav">
   <a class="logo" href="{p}index.html" aria-label="JessyLife home"><img class="lg-l" src="{p}assets/logo/jessylife-logo.png" alt="JessyLife Physiotherapy and Rehabilitation Clinic" width="1051" height="273"><img class="lg-d" src="{p}assets/logo/jessylife-logo-light.png" alt="" aria-hidden="true" width="1051" height="273"></a>
