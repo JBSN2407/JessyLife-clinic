@@ -357,7 +357,7 @@ function drawPoster(s){
 function loadThumbs(){STORIES.forEach(s=>{const im=new Image();im.onload=()=>{s.img=im;drawPoster(s)};im.src=s.thumb})}
 
 /* ---- cards ---- */
-const cardHTML=(s,i)=>`<button class="card" data-i="${i}" aria-label="Open story: ${esc(s.title)}"><div class="th"><img data-sid="${i}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${s.preview}"></video></div><h3>${esc(s.title)}</h3><p class="n">${esc(s.name)} &middot; ${esc(s.sub)}</p><p class="c">${esc(s.cat)}</p></button>`;
+const cardHTML=(s,i)=>`<button class="card" data-i="${i}" aria-label="Open story: ${esc(s.title)}"><div class="th"><img data-sid="${i}" alt=""${s.url?` src="${s.url}"`:''} loading="lazy"><video muted loop playsinline preload="none" data-src="${s.preview}"></video></div><h3>${esc(s.title)}</h3><p class="n">${esc(s.name)} &middot; ${esc(s.sub)}</p><p class="c">${esc(s.cat)}</p></button>`;
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')){v.src=v.dataset.src;v.onloadeddata=()=>{v.classList.add('on');v.play().catch(()=>{})};v.onerror=()=>v.removeAttribute('src')}else v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()}),{threshold:.4}):null;
 function mountCards(el,list){el.innerHTML=list.map(i=>cardHTML(STORIES[i],i)).join('');$$('.card',el).forEach(b=>{b.onclick=()=>openPage(+b.dataset.i,b.querySelector('.th'));const v=$('video',b);if(io&&!reduce)io.observe(v)})}
 
