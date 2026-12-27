@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .pgw{padding-top:max(112px,calc(132*var(--w)));max-width:1440px;margin:0 auto;display:grid;grid-template-columns:calc(712*var(--w)) 1fr}
 .pgl{position:sticky;top:max(112px,calc(132*var(--w)));align-self:start;padding-left:calc(150*var(--w))}
 .media{position:relative;width:calc(400*var(--w));aspect-ratio:3/4;background:#0c1416;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.18)}
-.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.media video{opacity:0}.media video.on{opacity:1}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.media video{opacity:0}.media video.on{opacity:1}.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .mmsg{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:rgba(10,14,16,.78);color:#fff;font-size:12.5px;line-height:1.5}
 .mbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
 .mbar button{min-height:32px;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font:600 10px/1 var(--title);letter-spacing:.1em;text-transform:uppercase}.mbar button:hover{background:rgba(255,255,255,.28)}
@@ -328,7 +328,9 @@ const STORIES=[
  th:{h:'Intensive rehabilitation at home',b:['Guided movement and daily activities','Advice on making the home safer and more supportive','Guidance and education for family caregivers','Coordination between the people involved'],note:'Home nursing is not a substitute for emergency care or hospital treatment.',refs:[WHO,['CSP: Rehabilitation and physiotherapy','https://www.csp.org.uk/conditions/rehabilitation']]},
  oth:[['Nurses','provide home nursing care within their scope of practice.'],['Physiotherapists and occupational therapists','support movement, daily activities and home adaptation.'],['Doctors','provide medical review and referrals.'],['Family caregivers','are central members of the team.']],inv:[0,1,6,8]}
 ];
-STORIES.forEach(s=>{s.thumb=`assets/testimonials/${s.folder}/thumbnail.jpg`;s.preview=`assets/testimonials/${s.folder}/preview-5s.mp4`;s.full=`assets/testimonials/${s.folder}/full-testimonial.mp4`;s.posterSrc=`assets/testimonials/${s.folder}/poster.jpg`});
+/* YouTube video id for each story's full testimonial (from the clinic's channel). Empty = not online yet. */
+const YT={'daniel-stroke':'-iRm_5BfayM','ama-autism':'TGS_y7q_SNY','lydia-speech':'UOd9raZ9d64','kojo-burns':'9Nk-3L0JJnA','esther-diet':'VCFpxidEDhs','abena-psychotherapy':'13a8_2H6djQ','michael-massage':'q9e06F7wyTk','samuel-hand-therapy':'A9ctxnre_0Y','grace-intensive-rehab':'iT7yL4WAy8E'};
+STORIES.forEach(s=>{s.yt=YT[s.folder]||'';s.thumb=`assets/testimonials/${s.folder}/thumbnail.jpg`;s.preview=`assets/testimonials/${s.folder}/preview-5s.mp4`;s.full=`assets/testimonials/${s.folder}/full-testimonial.mp4`;s.posterSrc=`assets/testimonials/${s.folder}/poster.jpg`});
 
 /* ===== ENGINE ===== */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -365,11 +367,13 @@ const endEl=$('#end'),pageEl=$('#page'),listEl=$('#list'),nav=$('#nav');
 function setNav(){nav.classList.toggle('solid',mode!=='gallery')}
 function setToggle(){$('#tg').setAttribute('aria-pressed',mode==='gallery');$('#tl').setAttribute('aria-pressed',mode==='list')}
 function showEnd(host){host.appendChild(endEl)}
-function openList(toEnd){$('#pill').style.opacity=0;mode='list';listEl.classList.add('on');pageEl.classList.remove('on');$('#gui').classList.add('off');$('#gl').style.opacity=0;showEnd(listEl);setNav();setToggle();listEl.scrollTop=toEnd?listEl.scrollHeight:0;api.stopPreview&&api.stopPreview()}
-function goGallery(){const was=mode;mode='gallery';listEl.classList.remove('on');pageEl.classList.remove('on');$('#gui').classList.remove('off');$('#gl').style.opacity=1;setNav();setToggle();document.body.classList.contains('no3d')?openList():(was==='page'&&api.refocus&&api.refocus(cur))}
+function openList(toEnd){stopYT();$('#pill').style.opacity=0;mode='list';listEl.classList.add('on');pageEl.classList.remove('on');$('#gui').classList.add('off');$('#gl').style.opacity=0;showEnd(listEl);setNav();setToggle();listEl.scrollTop=toEnd?listEl.scrollHeight:0;api.stopPreview&&api.stopPreview()}
+function goGallery(){stopYT();const was=mode;mode='gallery';listEl.classList.remove('on');pageEl.classList.remove('on');$('#gui').classList.remove('off');$('#gl').style.opacity=1;setNav();setToggle();document.body.classList.contains('no3d')?openList():(was==='page'&&api.refocus&&api.refocus(cur))}
 const MEDIA=$('#m-img'),V=$('#m-vid'),MSG=$('#m-msg');let vmode='preview';
 function msg(t){MSG.textContent=t;MSG.hidden=false}
-function setMedia(s){vmode='preview';V.pause();V.removeAttribute('src');V.classList.remove('on');V.loop=true;V.muted=true;V.controls=false;MSG.hidden=true;MEDIA.src=s.url;$('#m-note').textContent='5-second preview';$('#m-full').hidden=false;
+function stopYT(){const f=$('#media iframe');if(f)f.remove()}
+function setMedia(s){stopYT();vmode='preview';V.pause();V.removeAttribute('src');V.classList.remove('on');V.loop=true;V.muted=true;V.controls=false;MSG.hidden=true;MEDIA.src=s.url;$('#m-note').textContent='5-second preview';$('#m-full').hidden=false;$('#m-play').hidden=$('#m-mute').hidden=!!s.yt;
+  if(s.yt){$('#m-note').textContent='Patient story';return}
   V.src=s.preview;V.load();updBar()}
 V.onloadeddata=()=>{V.classList.add('on');if(vmode==='full')V.controls=true;V.play().catch(()=>{});updBar()};
 V.onerror=()=>{if(!V.getAttribute('src'))return;V.classList.remove('on');V.removeAttribute('src');msg(vmode==='full'?'The full testimonial has not been uploaded yet. Please check back soon.':'Video preview coming soon.')};
@@ -377,7 +381,7 @@ function updBar(){$('#m-play').textContent=V.paused?'Play':'Pause';$('#m-mute').
 V.onplay=V.onpause=V.onvolumechange=updBar;
 $('#m-play').onclick=()=>{if(!V.getAttribute('src')){msg('Video coming soon.');return}V.paused?V.play():V.pause()};
 $('#m-mute').onclick=()=>{V.muted=!V.muted};
-$('#m-full').onclick=()=>{const s=STORIES[cur];vmode='full';MSG.hidden=true;V.classList.remove('on');V.loop=false;V.muted=false;V.controls=true;V.src=s.full;V.load();$('#m-note').textContent='Full testimonial'};
+$('#m-full').onclick=()=>{const s=STORIES[cur];if(s.yt){stopYT();MSG.hidden=true;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.yt)+'?autoplay=1&rel=0&playsinline=1';f.title=s.title+' (video)';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#media').appendChild(f);$('#m-full').hidden=true;$('#m-note').textContent='Full testimonial';return}vmode='full';MSG.hidden=true;V.classList.remove('on');V.loop=false;V.muted=false;V.controls=true;V.src=s.full;V.load();$('#m-note').textContent='Full testimonial'};
 function fillPage(i){const s=STORIES[i];cur=i;
   $('#p-count').textContent='Patient story '+String(i+1).padStart(2,'0')+' / '+String(STORIES.length).padStart(2,'0');$('#p-title').textContent=s.title;$('#p-name').textContent=s.name;$('#p-sub').textContent=s.sub;$('#p-cat').textContent=s.cat;
   $('#p-tr').innerHTML=s.text.map(p=>'<p>'+esc(p)+'</p>').join('');
